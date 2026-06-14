@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Western Plus | 4-Star Luxury Hotel</title>
+  <!-- Google Fonts: Modern Sans-Serif & Serif for contrast -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e2a3a;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* buttons & links */
+    .btn-primary {
+      display: inline-block;
+      background: #c49a6c;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(196, 154, 108, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #a97e54;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(196, 154, 108, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #c49a6c;
+      border: 2px solid #c49a6c;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: #c49a6c;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* header / navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+      z-index: 1000;
+      transition: 0.25s;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e2a3a;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #c49a6c;
+      font-weight: 500;
+    }
+    .star-rating {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: #f5b042;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e2a3a;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #c49a6c;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(105deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 100%), url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      margin-top: 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      color: white;
+      padding: 40px 0;
+    }
+    .hero-content .badge {
+      background: rgba(196, 154, 108, 0.85);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 30px;
+    }
+    .hero-stats div {
+      font-weight: 500;
+    }
+    .hero-stats i {
+      margin-right: 6px;
+      color: #c49a6c;
+    }
+
+    /* featured amenities section */
+    .section {
+      padding: 90px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1e2a3a;
+    }
+    .section-sub {
+      text-align: center;
+      color: #5c6f87;
+      max-width: 700px;
+      margin: 0 auto 60px;
+      font-size: 1.05rem;
+    }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 36px;
+    }
+    .amenity-card {
+      background: #fefaf5;
+      padding: 32px 24px;
+      border-radius: 28px;
+      text-align: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f3ede7;
+    }
+    .amenity-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      border-color: #e7d9cf;
+    }
+    .amenity-card i {
+      font-size: 2.8rem;
+      color: #c49a6c;
+      margin-bottom: 20px;
+    }
+    .amenity-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .amenity-card p {
+      color: #5a6e82;
+      font-size: 0.95rem;
+    }
+
+    /* rooms preview */
+    .rooms {
+      background-color: #fbf9f7;
+    }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .room-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    }
+    .room-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+    }
+    .room-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+    .room-info {
+      padding: 28px 24px 32px;
+    }
+    .room-info h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .room-price {
+      color: #c49a6c;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 12px 0 8px;
+    }
+    .room-price small {
+      font-size: 0.85rem;
+      color: #7f8c8d;
+      font-weight: normal;
+    }
+    .room-features {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+      font-size: 0.85rem;
+      color: #5f6c80;
+    }
+    .btn-room {
+      margin-top: 12px;
+      background: transparent;
+      border: 1.5px solid #c49a6c;
+      color: #c49a6c;
+      padding: 8px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-room:hover {
+      background: #c49a6c;
+      color: white;
+    }
+
+    /* dining & experience */
+    .dining {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      background: white;
+    }
+    .dining-image {
+      flex: 1;
+      min-width: 280px;
+      border-radius: 32px;
+      overflow: hidden;
+      height: 380px;
+      background: url('https://images.pexels.com/photos/6267/menu-restaurant-vintage-table.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+    }
+    .dining-content {
+      flex: 1;
+    }
+    .dining-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    .dining-content p {
+      color: #3d4e62;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .signature {
+      border-left: 3px solid #c49a6c;
+      padding-left: 24px;
+      font-style: italic;
+      font-weight: 500;
+      margin: 24px 0;
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    /* booking banner */
+    .booking-banner {
+      background: linear-gradient(135deg, #1e2a3a 0%, #2c3e4e 100%);
+      color: white;
+      border-radius: 48px;
+      padding: 64px 56px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .booking-banner h2 {
+      font-size: 2.3rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+    }
+    .booking-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .date-picker {
+      background: white;
+      padding: 8px 24px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #1e2a3a;
+    }
+    .date-picker i {
+      color: #c49a6c;
+    }
+    .booking-banner .btn-primary {
+      background: #c49a6c;
+      margin-left: 0;
+      font-size: 1rem;
+      padding: 12px 36px;
+    }
+
+    /* footer */
+    footer {
+      background: #0f1a24;
+      color: #cbcfd4;
+      padding: 56px 0 30px;
+      margin-top: 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-col h4 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col a {
+      color: #b0bbc6;
+      text-decoration: none;
+      line-height: 1.8;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      color: #c49a6c;
+    }
+    .social-icons i {
+      font-size: 1.4rem;
+      margin-right: 16px;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #293b47;
+      padding-top: 32px;
+      font-size: 0.85rem;
+    }
+
+    /* responsive */
+    @media (max-width: 950px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .booking-banner {
+        padding: 40px 28px;
+      }
+    }
+    @media (max-width: 650px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    /* small interactive effect */
+    .mobile-menu.active + .nav-links {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 28px;
+      gap: 1.5rem;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>WESTERN <span>PLUS</span></h1>
+        <div class="star-rating">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4-Star Premium
+        </div>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#dining">Dining</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="btn-outline" style="padding: 8px 22px;">Book Now</a>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-crown"></i> 4-Star Urban Retreat</div>
+        <h1>Discover True Western Hospitality</h1>
+        <p>Luxury meets comfort in the heart of the city. Elegant rooms, curated experiences, and five-star service at Western Plus.</p>
+        <a href="#" class="btn-primary"><i class="fas fa-calendar-check"></i> Reserve Your Stay</a>
+        <div class="hero-stats">
+          <div><i class="fas fa-map-marker-alt"></i> Downtown Arts District</div>
+          <div><i class="fas fa-swimming-pool"></i> Rooftop Pool</div>
+          <div><i class="fas fa-wifi"></i> High-speed WiFi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities section -->
+  <section class="section" id="amenities">
+    <div class="container">
+      <h2 class="section-title">Premium Amenities</h2>
+      <div class="section-sub">Experience elevated comfort with our signature services and thoughtfully designed spaces.</div>
+      <div class="amenities-grid">
+        <div class="amenity-card"><i class="fas fa-dumbbell"></i><h3>Fitness & Wellness</h3><p>24/7 state-of-the-art gym & yoga studio with personal training.</p></div>
+        <div class="amenity-card"><i class="fas fa-utensils"></i><h3>Gourmet Dining</h3><p>Seasonal menus crafted by Michelin-starred chefs at The Ember.</p></div>
+        <div class="amenity-card"><i class="fas fa-concierge-bell"></i><h3>24h Concierge</h3><p>Dedicated butler service & curated city tours.</p></div>
+        <div class="amenity-card"><i class="fas fa-spa"></i><h3>Spa Sanctuary</h3><p>Rejuvenating treatments & aromatic sauna.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms preview -->
+  <section class="section rooms" id="rooms">
+    <div class="container">
+      <h2 class="section-title">Signature Suites & Rooms</h2>
+      <div class="section-sub">Designed for relaxation, inspired by the West. Each room offers breathtaking views and modern elegance.</div>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <div class="room-img" style="background-image: url('https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+          <div class="room-info">
+            <h3>Deluxe King</h3>
+            <div class="room-price">$189 <small>/ night</small></div>
+            <div class="room-features"><span><i class="fas fa-bed"></i> King bed</span><span><i class="fas fa-tv"></i> 55" 4K</span><span><i class="fas fa-city"></i> Skyline view</span></div>
+            <a href="#" class="btn-room">View details →</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img" style="background-image: url('https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+          <div class="room-info">
+            <h3>Executive Suite</h3>
+            <div class="room-price">$299 <small>/ night</small></div>
+            <div class="room-features"><span><i class="fas fa-couch"></i> Living area</span><span><i class="fas fa-champagne-glasses"></i> Mini bar</span><span><i class="fas fa-bath"></i> Jacuzzi</span></div>
+            <a href="#" class="btn-room">View details →</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img" style="background-image: url('https://images.pexels.com/photos/2373710/pexels-photo-2373710.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+          <div class="room-info">
+            <h3>Western Grand</h3>
+            <div class="room-price">$459 <small>/ night</small></div>
+            <div class="room-features"><span><i class="fas fa-expand-alt"></i> 85 m²</span><span><i class="fas fa-whirlpool"></i> Terrace</span><span><i class="fas fa-wine-bottle"></i> VIP service</span></div>
+            <a href="#" class="btn-room">View details →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining Experience -->
+  <section class="section" id="dining">
+    <div class="container dining">
+      <div class="dining-image"></div>
+      <div class="dining-content">
+        <h2>Signature Dining at The Ember</h2>
+        <p>Indulge in farm-to-table creations, curated wine cellars, and a vibrant rooftop bar. Our chefs celebrate regional flavors with a contemporary twist. Breakfast buffet, a la carte lunch, and 5-course tasting menus await.</p>
+        <div class="signature">
+          <i class="fas fa-quote-left" style="color:#c49a6c; margin-right:8px;"></i> The best sunset cocktails and live jazz every Friday.
+        </div>
+        <a href="#" class="btn-primary" style="background:#1e2a3a;">Explore Menus <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery / Visual Highlights -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Visual Escapes</h2>
+      <div class="section-sub">Take a glimpse into the refined atmosphere of Western Plus</div>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/189333/pexels-photo-189333.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/161772/lobby-hotel-reception-modern-161772.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking banner with mock date -->
+  <div class="container">
+    <div class="booking-banner">
+      <h2>Unlock an exclusive 4-star escape</h2>
+      <p>Book directly & enjoy complimentary breakfast, spa credit & room upgrade (subject to availability).</p>
+      <div class="booking-flex">
+        <div class="date-picker"><i class="fas fa-calendar-alt"></i> Check-in <span style="font-weight:500">Dec 20</span></div>
+        <div class="date-picker"><i class="fas fa-calendar-alt"></i> Check-out <span style="font-weight:500">Dec 24</span></div>
+        <div class="date-picker"><i class="fas fa-user-friends"></i> 2 Guests</div>
+        <a href="#" class="btn-primary">Check Availability →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>WESTERN PLUS</h4>
+        <p>Luxury 4-star hotel blending modern sophistication with western charm. Perfect for business & leisure.</p>
+        <div class="social-icons" style="margin-top: 18px;">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#rooms">Rooms & Suites</a><br>
+        <a href="#amenities">Offers & Amenities</a><br>
+        <a href="#">Meetings & Events</a><br>
+        <a href="#">Gift Cards</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-pin"></i> 450 Sunset Blvd, Los Angeles, CA</p>
+        <p><i class="fas fa-phone-alt"></i> +1 (888) 479-2583</p>
+        <p><i class="fas fa-envelope"></i> stay@westernplus.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe for exclusive rates & hotel news.</p>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+          <input type="email" placeholder="Email address" style="padding: 12px; border-radius: 40px; border: none; background:#2f3e48; color:white; width: 70%;">
+          <button style="background:#c49a6c; border:none; border-radius: 40px; padding: 0 16px;"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 Western Plus Hotel — 4-Star Luxury. Elevating hospitality since 2012.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- simple mobile menu toggle -->
+<script>
+  const mobileBtn = document.getElementById('mobileMenu');
+  const navLinks = document.getElementById('navLinks');
+  mobileBtn.addEventListener('click', () => {
+    if (navLinks.style.display === 'flex') {
+      navLinks.style.display = 'none';
+    } else {
+      navLinks.style.display = 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '80px';
+      navLinks.style.left = '0';
+      navLinks.style.width = '100%';
+      navLinks.style.backgroundColor = '#ffffff';
+      navLinks.style.padding = '28px';
+      navLinks.style.boxShadow = '0 20px 30px rgba(0,0,0,0.08)';
+      navLinks.style.zIndex = '999';
+    }
+  });
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 950) {
+      navLinks.style.display = '';
+      navLinks.style.position = '';
+      navLinks.style.backgroundColor = '';
+    } else {
+      if (navLinks.style.display === 'flex' && window.innerWidth <= 950) {} 
+      else if (window.innerWidth <= 950 && navLinks.style.display !== 'flex') {
+        navLinks.style.display = '';
+      }
+    }
+  });
+  // close menu if clicked on a link (optional)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 950) navLinks.style.display = 'none';
+    });
+  });
+</script>
+</body>
+</html>
